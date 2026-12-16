@@ -1,279 +1,100 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hydrotails | Limpieza premium de vehículos</title>
-<meta name="description" content="Tu coche brilla, nosotros hacemos la magia. Limpieza y detallado premium de vehículos.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrotails | Acceso de clientes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --deep:#050b1a; --navy:#0a1630; --panel:#0d1f42; --line:#17356b;
-  --blue:#1f7bff; --aqua:#3fd0ff; --foam:#dff1ff; --mute:#9db4d6;
-  color-scheme:dark;
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--deep);color:var(--foam);font:400 1.05rem/1.7 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
-
-/* Barra superior */
-.bar{position:sticky;top:0;z-index:10;background:rgba(5,11,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}
-.brand{font:800 1.3rem 'Bricolage Grotesque',sans-serif;text-decoration:none;white-space:nowrap}
-.brand span{color:var(--aqua)}
-.bar nav{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;flex:1}
-.bar nav::-webkit-scrollbar{display:none}
-.bar nav a{white-space:nowrap;text-decoration:none;font-size:.9rem;font-weight:500;color:var(--mute);padding:.4rem .8rem;border-radius:99px;border:1px solid transparent;transition:.2s}
-.bar nav a:hover,.bar nav a.on{color:#fff;border-color:var(--blue);background:rgba(31,123,255,.18)}
-
-/* Portada */
-.hero{position:relative;overflow:hidden;text-align:center;padding:6rem 1.2rem 11rem;background:
-  radial-gradient(60% 55% at 50% 30%,rgba(31,123,255,.35),transparent 70%),var(--deep)}
-.hero h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:800;letter-spacing:-.04em;
-  background:linear-gradient(180deg,#fff 20%,var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .slogan{font-size:clamp(1.15rem,3vw,1.6rem);color:var(--foam);margin:.8rem auto 2.2rem;max-width:30ch}
-.hero .by{color:var(--mute);font-size:.95rem;margin-top:2rem}
-.go{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;max-width:860px;margin:0 auto}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.7rem 1.3rem;border-radius:12px;border:1px solid var(--line);background:rgba(13,31,66,.7);transition:.2s}
-.btn:hover{background:var(--blue);border-color:var(--aqua);transform:translateY(-2px)}
-.btn.main{background:var(--blue);border-color:var(--aqua)}
-.waves{position:absolute;left:0;bottom:-1px;width:200%;height:130px;animation:drift 14s linear infinite}
-.waves.b{opacity:.5;animation-duration:22s;animation-direction:reverse;height:150px}
-@keyframes drift{to{transform:translateX(-50%)}}
-
-/* Secciones */
-section{padding:4.5rem 1.2rem}
-section:nth-of-type(even){background:var(--navy)}
-.wrap{max-width:980px;margin:0 auto}
-h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:1.4rem;letter-spacing:-.02em}
-p+p{margin-top:1rem}
-.lead{font-size:1.2rem;max-width:62ch}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
-.quote{font:700 clamp(1.5rem,4vw,2.4rem)/1.2 'Bricolage Grotesque',sans-serif;color:var(--aqua);border-left:4px solid var(--blue);padding-left:1.2rem}
-
-ul.drops{list-style:none;padding:0;display:grid;gap:.8rem}
-ul.drops li{position:relative;padding-left:2rem}
-ul.drops li::before{content:"";position:absolute;left:.2rem;top:.5em;width:.7rem;height:.7rem;background:var(--aqua);border-radius:0 50% 50% 50%;transform:rotate(45deg)}
-
-.services{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
-.services span{padding:.4rem 1rem;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:.95rem}
-
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
-.apps div{padding:1.2rem;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.apps h3{font-size:1.15rem;margin-bottom:.3rem;color:var(--aqua)}
-.apps p{font-size:.95rem;color:var(--mute)}
-
-.diff{background:linear-gradient(135deg,var(--blue),#0b3d99);border-radius:24px;padding:2.2rem}
-.diff ul.drops li::before{background:#fff}
-
-.people{display:grid;gap:1rem}
-.person{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1.5rem;padding:1.1rem 1.4rem;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.person strong{font:700 1.15rem 'Bricolage Grotesque',sans-serif}
-.person a{color:var(--aqua);text-decoration:none;word-break:break-all}
-.person a:hover{text-decoration:underline}
-
-figure{margin:0}
-.logo-img,.shots img{height:auto}
-figcaption{margin-top:.7rem;color:var(--mute);font-size:.95rem}
-.logo-img{display:block;width:100%;max-width:720px;margin:0 auto;border-radius:20px;border:1px solid var(--line)}
-.shots{display:grid;gap:2.5rem;margin-top:2rem}
-.shots img{display:block;width:100%;border-radius:16px;border:1px solid var(--line)}
-.shots .movil{max-width:320px;margin:0 auto;text-align:center}
-.shots figcaption{text-align:center}
-footer{padding:2rem 1.2rem 3rem;text-align:center;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
-
-@media (min-width:900px){
-  .bar nav{flex-wrap:wrap;justify-content:flex-end;overflow:visible}
-  html{scroll-padding-top:120px}
-}
-@media (max-width:760px){
-  .split,.apps{grid-template-columns:1fr}
-  section{padding:3.2rem 1.2rem}
-  .bar{padding:.5rem .8rem}
-}
-@media (prefers-reduced-motion:reduce){
-  .waves{animation:none} html{scroll-behavior:auto} .btn{transition:none}
-}
+:root{--deep:#050b1a;--navy:#0a1630;--panel:#0d1f42;--line:#17356b;--blue:#1f7bff;--aqua:#3fd0ff;--foam:#dff1ff;--mute:#9db4d6;--danger:#ff6b81}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(70% 55% at 50% 0%,#12346a 0%,var(--deep) 70%);color:var(--foam);font:16px/1.6 Figtree,system-ui,sans-serif;min-height:100vh}
+header{height:72px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#050b1add;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font:800 1.5rem 'Bricolage Grotesque';text-decoration:none;color:white}.brand span{color:var(--aqua)}
+header small{color:var(--mute)}main{width:min(1100px,92%);margin:48px auto 80px}
+.hero{text-align:center;margin:0 auto 34px;max-width:680px}.eyebrow{color:var(--aqua);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{font-family:'Bricolage Grotesque';line-height:1.12}h1{font-size:clamp(2.4rem,7vw,4.7rem);margin:.35rem 0}.hero p{color:var(--mute);margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.visual,.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#102b57dd,#09172f);padding:clamp(22px,4vw,38px);box-shadow:0 24px 70px #0005}
+.visual{display:flex;flex-direction:column;justify-content:space-between;min-height:440px;overflow:hidden;position:relative}
+.visual:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #3fd0ff35;border-radius:50%;right:-120px;bottom:-130px;box-shadow:0 0 0 30px #3fd0ff0a,0 0 0 65px #3fd0ff08}
+.drop{font-size:4rem;color:var(--aqua);line-height:1}.visual h2{font-size:2rem;max-width:12ch}.visual p{color:var(--mute);max-width:38ch}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:.85rem;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#0d1f42}
+.panel h2{margin:0 0 8px;font-size:1.8rem}.sub{color:var(--mute);margin:0 0 22px}
+.tabs{display:flex;gap:8px;margin-bottom:22px}.tab{border:1px solid var(--line);background:#07152d;color:var(--mute);padding:9px 14px;border-radius:10px;cursor:pointer;font:600 .95rem Figtree}.tab.active{background:var(--blue);border-color:var(--aqua);color:white}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#061329;color:white;font:inherit}input:focus{outline:2px solid var(--aqua);border-color:transparent}
+button,.button{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 16px;font:700 1rem Figtree;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}button:hover,.button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}.wide{width:100%;margin-top:20px}.secondary{background:#102b57;border:1px solid var(--line)}.danger{background:#8c263d}.muted{color:var(--mute)}.message{padding:10px 12px;border-radius:10px;margin:14px 0;background:#12365b;color:var(--foam);display:none}.message.error{background:#542035}.hidden{display:none!important}
+.account{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}.account h2{margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--aqua);background:#07152d}tr:last-child td{border-bottom:0}.role{font-size:.78rem;color:var(--aqua);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+footer{text-align:center;color:var(--mute);padding:20px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.visual{min-height:270px}.account{grid-template-columns:1fr}main{margin-top:30px}}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <a class="brand" href="#inicio">Hydro<span>tails</span></a>
-  <nav aria-label="Secciones">
-    <a href="#logotipo">Logotipo</a>
-    <a href="#servicio">Servicio</a>
-    <a href="#explicacion">Explicación</a>
-    <a href="#publico">Público</a>
-    <a href="#aplicacion">Aplicación</a>
-    <a href="#concepto">Concepto de la app</a>
-    <a href="#funciones">Funcionalidades</a>
-    <a href="#usuario">Para el usuario</a>
-    <a href="#perfil">Perfil</a>
-    <a href="#necesidades">Necesidades</a>
-    <a href="#diferencia">Qué nos hace diferentes</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-
+<header><a class="brand" href="#">Hydro<span>tails</span></a><small>El poder del agua, el brillo de tu coche.</small></header>
 <main>
-<div class="hero" id="inicio">
-  <h1>Hydrotails</h1>
-  <p class="slogan">Tu coche brilla, nosotros hacemos la magia</p>
-  <div class="go">
-    <a class="btn main" href="#servicio">Nuestro servicio</a>
-    <a class="btn" href="#logotipo">Logotipo</a>
-    <a class="btn" href="#aplicacion">La aplicación</a>
-    <a class="btn" href="#concepto">Concepto de la app</a>
-    <a class="btn" href="#diferencia">Qué nos hace diferentes</a>
-    <a class="btn" href="#publico">Público</a>
-    <a class="btn" href="#funciones">Funcionalidades</a>
-    <a class="btn" href="#perfil">Usuarios</a>
-    <a class="btn" href="#contacto">Contacto</a>
-  </div>
-  <p class="by">Jorge Castiñeira Monroy, Alejandro Miranda Cuadrado y Sergio López Hernández</p>
-
-  <svg class="waves b" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#1f7bff" d="M0 70c120-50 240-50 360 0s240 50 360 0 240-50 360 0 240 50 360 0V150H0z"/></svg>
-  <svg class="waves" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1630" d="M0 60c120 40 240 40 360 0s240-40 360 0 240 40 360 0 240-40 360 0V130H0z"/></svg>
-</div>
-
-<section id="logotipo"><div class="wrap">
-  <h2>Logotipo</h2>
-  <!-- Cambia la ruta de src por la de tu imagen -->
-  <img width="1672" height="941" class="logo-img" src="https://cdn.discordapp.com/attachments/1420770938424922172/1570583460580692109/b279b84a-292f-45a0-90e1-0725d40f45e0.png?ex=6af79f55&is=6af64dd5&hm=d43b96353684170dd62aa879657fa2b38e156b4f2c4d4c332688a5ce9f3e0523&" alt="Logotipo de Hydrotails: el nombre sobre una ola de agua azul">
-</div></section>
-
-<section id="servicio"><div class="wrap">
-  <h2>Breve descripción del servicio</h2>
-  <p class="lead">Hydrotails es un proyecto empresarial dedicado a la limpieza, el cuidado y el mantenimiento estético de vehículos. Nuestro objetivo es ofrecer un servicio de limpieza de calidad que permita a los clientes mantener sus coches en las mejores condiciones, tanto por dentro como por fuera.</p>
-  <p>Entre nuestros principales servicios se encuentran:</p>
-  <div class="services">
-    <span>Lavado exterior</span><span>Limpieza interior</span><span>Limpieza de tapicerías</span><span>Cuidado de llantas y neumáticos</span><span>Detallado de vehículos</span>
-  </div>
-</div></section>
-
-<section id="explicacion"><div class="wrap split">
-  <div>
-    <h2>Explicación</h2>
-    <p class="quote">No somos una empresa de lavado cualquiera, somos una premium.</p>
-  </div>
-  <p>Este sector se ve muy visto ya, pero nosotros queremos proporcionar una limpieza más detallada y profunda para clientes que quieran que su vehículo brille como el sol. Por eso creamos nuestra empresa: una marca premium que convierte un coche polvoso y feo en un coche bonito y resplandeciente.</p>
-</div></section>
-
-<section id="publico"><div class="wrap">
-  <h2>Público al que va dirigido</h2>
-  <p class="lead">Nuestro servicio es más detallado y exhaustivo que un lavado simple, y por eso cuesta más que un lavado exterior. Nuestro público será, por tanto, más selecto.</p>
-</div></section>
-
-<section id="aplicacion"><div class="wrap">
-  <h2>Aplicación</h2>
-  <p class="lead">Contamos con una aplicación específica donde el usuario indica el tipo de limpieza que quiere, qué partes del coche y cómo lo quiere.</p>
-  <p>Esa información llega a nuestra base de datos, donde aparece como un fichero de Excel y nuestros trabajadores pueden comprobar lo que piden los clientes. Además, el cliente puede modificar su petición si algo no le agrada.</p>
-  <div class="apps">
-    <div><h3>Aplicación PC</h3><p>Reserva servicios, consulta la tienda y contacta con nosotros desde el ordenador.</p></div>
-    <div><h3>Panel de gestión</h3><p>Clientes, vehículos, reservas, servicios y facturas en un solo lugar para el equipo.</p></div>
-    <div><h3>Aplicación móvil</h3><p>Reserva tu cita, mira promociones y gestiona tus reservas desde el móvil.</p></div>
-  </div>
-</div></section>
-
-<section id="concepto"><div class="wrap">
-  <h2>Concepto de la app</h2>
-  <p class="lead">Así imaginamos Hydrotails en el ordenador, en el panel de gestión del equipo y en el móvil.</p>
-  <div class="shots">
-    <!-- Cambia la ruta de src de cada imagen por la tuya -->
-    <figure>
-      <img width="1536" height="1024" src="https://cdn.discordapp.com/attachments/1420770938424922172/1570583503404531712/8db78f29-ea3e-443d-b55c-c9148f0a481b.png?ex=6af79f5f&is=6af64ddf&hm=29b457c0fb175d567e61259318178656d483dc7d45194816500f12d3e2144a34&" alt="Pantalla de inicio de la aplicación de Hydrotails para PC">
-      <figcaption>Aplicación PC</figcaption>
-    </figure>
-    <figure>
-      <img width="1672" height="941" src="https://cdn.discordapp.com/attachments/1420770938424922172/1570583512627548170/133e4131-562a-480f-80b8-9daa01d1bd74.png?ex=6af79f61&is=6af64de1&hm=ee5166c207ee42bc4fc2701d7472cde389d5d4881a21619a1c174f86962e4f8f&" alt="Panel de gestión de clientes de Hydrotails">
-      <figcaption>Panel de gestión</figcaption>
-    </figure>
-    <figure class="movil">
-      <img width="852" height="1846" src="https://cdn.discordapp.com/attachments/1420770938424922172/1570583532651413504/e84d61fa-c11b-4d91-a233-bf87a9743365.png?ex=6af79f66&is=6af64de6&hm=665f658e693b9e4e8117214b5c4e03e35d8f86def89f71f173769a5e54298bf6&" alt="Pantalla de inicio de la aplicación móvil de Hydrotails">
-      <figcaption>Aplicación móvil</figcaption>
-    </figure>
-  </div>
-</div></section>
-
-<section id="funciones"><div class="wrap">
-  <h2>Funcionalidades más importantes</h2>
-  <ul class="drops">
-    <li>El usuario puede pedir nuestros servicios desde su móvil.</li>
-    <li>El manejo de datos es más preciso y sencillo.</li>
-    <li>Los datos se pueden modificar con mayor velocidad.</li>
-    <li>Contacto con el cliente de forma telemática.</li>
-  </ul>
-</div></section>
-
-<section id="usuario"><div class="wrap">
-  <h2>Qué proporciona al usuario</h2>
-  <ul class="drops">
-    <li>Mejor contacto con la empresa.</li>
-    <li>Posibilidad de modificar los datos de su pedido.</li>
-    <li>Contratar los servicios de manera telemática, sin tener que moverse.</li>
-  </ul>
-</div></section>
-
-<section id="perfil"><div class="wrap">
-  <h2>Perfil de usuarios potenciales</h2>
-  <ul class="drops">
-    <li>Personas con poder adquisitivo por encima de la media.</li>
-    <li>Personas con coches que necesitan mucho mantenimiento.</li>
-    <li>Personas con coches difíciles de limpiar y de mantener limpios.</li>
-  </ul>
-</div></section>
-
-<section id="necesidades"><div class="wrap">
-  <h2>Necesidades de los usuarios</h2>
-  <ul class="drops">
-    <li>Mejor lavado y mantenimiento de su coche.</li>
-    <li>Mayor facilidad para comunicarse con la empresa.</li>
-    <li>Posibles descuentos para ahorrar dinero.</li>
-  </ul>
-</div></section>
-
-<section id="diferencia"><div class="wrap">
-  <div class="diff">
-    <h2>Qué nos hace diferentes</h2>
-    <ul class="drops">
-      <li>Mayor profesionalidad.</li>
-      <li>Rapidez al responder cualquier duda.</li>
-      <li>Posibilidad de desplazarnos para realizar nuestros servicios.</li>
-      <li>Buena gestión y facilidad en todos nuestros servicios.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="contacto"><div class="wrap">
-  <h2>Quiénes somos y cómo contactarnos</h2>
-  <p class="lead" style="margin-bottom:1.6rem">El poder del agua, el brillo de tu coche.</p>
-  <div class="people">
-    <div class="person"><strong>Jorge Castiñeira Monroy</strong><a href="mailto:jorgecm.hydrotails@gmail.com">jorgecm.hydrotails@gmail.com</a></div>
-    <div class="person"><strong>Alejandro Miranda Cuadrado</strong><a href="mailto:alejandromc.hydrotails@gmail.com">alejandromc.hydrotails@gmail.com</a></div>
-    <div class="person"><strong>Sergio López Hernández</strong><a href="mailto:sergiolh.hydrotails@gmail.com">sergiolh.hydrotails@gmail.com</a></div>
-  </div>
-</div></section>
+ <div class="hero"><div class="eyebrow">Cuidado premium para tu vehículo</div><h1>Tu coche, en buenas manos.</h1><p>Accede a tu espacio personal para gestionar tus datos y tus servicios Hydrotails.</p></div>
+ <div id="authView" class="layout">
+  <aside class="visual"><div><div class="drop">✦</div><h2>Un acabado que se nota.</h2><p>Entra en tu cuenta y mantén toda tu experiencia Hydrotails organizada en un solo lugar.</p></div><div class="chips"><span>Lavado exterior</span><span>Interior</span><span>Tapicerías</span><span>Detallado premium</span></div></aside>
+  <section class="panel">
+   <div class="tabs"><button class="tab active" id="loginTab" type="button">Iniciar sesión</button><button class="tab" id="registerTab" type="button">Crear cuenta</button></div>
+   <form id="loginForm"><h2>Bienvenido de nuevo</h2><p class="sub">Introduce tus credenciales para continuar.</p>
+    <label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="email" required>
+    <label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+    <button class="wide" type="submit">Entrar en Hydrotails</button>
+   </form>
+   <form id="registerForm" class="hidden"><h2>Crea tu cuenta</h2><p class="sub">Regístrate para gestionar tus solicitudes.</p>
+    <label for="regName">Nombre y apellidos</label><input id="regName" autocomplete="name" required maxlength="80">
+    <label for="regEmail">Correo electrónico</label><input id="regEmail" type="email" autocomplete="email" required>
+    <label for="regPhone">Teléfono (opcional)</label><input id="regPhone" type="tel" autocomplete="tel" maxlength="25">
+    <label for="regPassword">Contraseña (mínimo 8 caracteres)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="wide" type="submit">Crear cuenta</button>
+   </form><div id="authMessage" class="message" role="status" aria-live="polite"></div>
+  </section>
+ </div>
+ <section id="userView" class="panel hidden">
+  <div class="account"><div><div class="eyebrow">Tu espacio Hydrotails</div><h2>¡Hola, <span id="welcomeName">usuario</span>!</h2><p class="sub">Desde aquí puedes consultar y actualizar tus datos.</p></div><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div>
+  <form id="profileForm"><h3>Mis datos</h3><label for="profileName">Nombre y apellidos</label><input id="profileName" required maxlength="80"><label for="profileEmail">Correo electrónico</label><input id="profileEmail" type="email" disabled><label for="profilePhone">Teléfono</label><input id="profilePhone" type="tel" maxlength="25"><button type="submit">Guardar cambios</button></form>
+  <div id="profileMessage" class="message" role="status" aria-live="polite"></div>
+ </section>
+ <section id="adminView" class="panel hidden" style="margin-top:22px">
+  <div class="account"><div><div class="eyebrow">Zona restringida</div><h2>Administración de usuarios</h2><p class="sub">Listado de cuentas registradas en Hydrotails.</p></div><span class="role">ADMINISTRADOR</span></div>
+  <div class="toolbar"><button id="refreshUsers" class="secondary" type="button">Actualizar listado</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Acción</th></tr></thead><tbody id="usersTable"><tr><td colspan="5">Cargando usuarios…</td></tr></tbody></table></div>
+  <div id="adminMessage" class="message" role="status" aria-live="polite"></div>
+ </section>
 </main>
+<footer>Hydrotails · Tu coche en las mejores manos</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-<footer>Hydrotails &middot; Tu coche en las mejores manos</footer>
-
-<script>
-// Marca en la barra la sección que se está viendo
-const links=[...document.querySelectorAll('.bar nav a')];
-const secs=[...document.querySelectorAll('section[id]')];
-function mark(){
-  let cur=null;
-  secs.forEach(s=>{ if(s.getBoundingClientRect().top<=innerHeight*0.35) cur=s; });
-  links.forEach(l=>l.classList.toggle('on',!!cur&&l.getAttribute('href')==='#'+cur.id));
+// Sustituye estos valores por la configuración de tu proyecto Firebase.
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROYECTO",
+  storageBucket: "TU_PROYECTO.appspot.com",
+  messagingSenderId: "TU_SENDER_ID",
+  appId: "TU_APP_ID"
+};
+const configured = !Object.values(firebaseConfig).some(v => v.startsWith("TU_"));
+const authView=document.getElementById("authView"), userView=document.getElementById("userView"), adminView=document.getElementById("adminView");
+const authMessage=document.getElementById("authMessage");
+function message(el,text,error=false){el.textContent=text;el.classList.toggle("error",error);el.style.display="block"}
+function clearMessage(el){el.textContent="";el.style.display="none"}
+function showTab(which){const login=which==="login";document.getElementById("loginForm").classList.toggle("hidden",!login);document.getElementById("registerForm").classList.toggle("hidden",login);document.getElementById("loginTab").classList.toggle("active",login);document.getElementById("registerTab").classList.toggle("active",!login);clearMessage(authMessage)}
+document.getElementById("loginTab").onclick=()=>showTab("login");document.getElementById("registerTab").onclick=()=>showTab("register");
+if(!configured){message(authMessage,"La interfaz está preparada, pero falta conectar Firebase. Sigue los pasos de CONFIGURACION.md y añade tu configuración en este archivo.",true);document.querySelectorAll("#loginForm button,#registerForm button").forEach(b=>b.disabled=true)}
+else {
+ const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), functions=getFunctions(app);
+ document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(authMessage);try{await signInWithEmailAndPassword(auth,loginEmail.value,loginPassword.value)}catch(err){message(authMessage,friendly(err),true)}});
+ document.getElementById("registerForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(authMessage);try{const cred=await createUserWithEmailAndPassword(auth,regEmail.value.trim(),regPassword.value);await setDoc(doc(db,"users",cred.user.uid),{name:regName.value.trim(),email:cred.user.email,phone:regPhone.value.trim(),role:"user",createdAt:serverTimestamp()})}catch(err){message(authMessage,friendly(err),true)}});
+ onAuthStateChanged(auth,async user=>{if(!user){authView.classList.remove("hidden");userView.classList.add("hidden");adminView.classList.add("hidden");return}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists())throw new Error("No existe el perfil de usuario.");const data=snap.data();authView.classList.add("hidden");userView.classList.remove("hidden");welcomeName.textContent=data.name||"usuario";profileName.value=data.name||"";profileEmail.value=user.email||"";profilePhone.value=data.phone||"";adminView.classList.toggle("hidden",data.role!=="admin");if(data.role==="admin")await loadUsers()}catch(err){message(authMessage,friendly(err),true);await signOut(auth)}});
+ document.getElementById("profileForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(profileMessage);try{await updateDoc(doc(db,"users",auth.currentUser.uid),{name:profileName.value.trim(),phone:profilePhone.value.trim(),updatedAt:serverTimestamp()});welcomeName.textContent=profileName.value.trim();message(profileMessage,"Tus datos se han actualizado correctamente.")}catch(err){message(profileMessage,friendly(err),true)}});
+ document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+ async function loadUsers(){const body=document.getElementById("usersTable");body.innerHTML="<tr><td colspan='5'>Cargando usuarios…</td></tr>";clearMessage(adminMessage);try{const result=await httpsCallable(functions,"adminListUsers")();body.innerHTML="";for(const u of result.data.users){const tr=document.createElement("tr");for(const value of [u.name||"—",u.email||"—",u.phone||"—",u.role||"user"]){const td=document.createElement("td");td.textContent=value;tr.appendChild(td)}const action=document.createElement("td");if(u.uid===auth.currentUser.uid){action.textContent="Tu cuenta"}else{const btn=document.createElement("button");btn.type="button";btn.className="danger";btn.textContent="Eliminar";btn.onclick=async()=>{if(!confirm("¿Seguro que quieres eliminar esta cuenta?"))return;btn.disabled=true;try{await httpsCallable(functions,"adminDeleteUser")({uid:u.uid});await loadUsers()}catch(err){btn.disabled=false;message(adminMessage,friendly(err),true)}};action.appendChild(btn)}tr.appendChild(action);body.appendChild(tr)}if(!result.data.users.length)body.innerHTML="<tr><td colspan='5'>Todavía no hay usuarios.</td></tr>"}catch(err){body.innerHTML="<tr><td colspan='5'>No se pudo cargar el listado.</td></tr>";message(adminMessage,friendly(err)+" Comprueba que las Cloud Functions están desplegadas y que tu cuenta tiene rol admin.",true)}}
+ document.getElementById("refreshUsers").onclick=loadUsers;
 }
-addEventListener('scroll',mark,{passive:true});
-addEventListener('load',mark);
-mark();
+function friendly(err){const code=err?.code||"";if(code.includes("auth/invalid-credential"))return"Correo o contraseña incorrectos.";if(code.includes("auth/email-already-in-use"))return"Ya existe una cuenta con ese correo.";if(code.includes("auth/weak-password"))return"La contraseña debe tener al menos 8 caracteres.";if(code.includes("auth/invalid-email"))return"El correo electrónico no es válido.";return err?.message||"Ha ocurrido un error. Inténtalo de nuevo."}
 </script>
-</body>
-</html>
+</body></html>
