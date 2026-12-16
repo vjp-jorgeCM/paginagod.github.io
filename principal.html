@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrotails | Menú principal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#050b1a;--navy:#0a1630;--panel:#0d1f42;--line:#17356b;--blue:#1f7bff;--aqua:#3fd0ff;--foam:#dff1ff;--mute:#9db4d6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(70% 55% at 50% 0%,#12346a 0%,var(--deep) 70%);color:var(--foam);font:16px/1.6 Figtree,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,64px);background:#050b1add;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand{font:800 1.5rem 'Bricolage Grotesque';text-decoration:none;color:white}.brand span{color:var(--aqua)}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav a,.logout{color:var(--foam);text-decoration:none;border:1px solid var(--line);background:#0d1f42;padding:8px 13px;border-radius:10px;font:600 .92rem Figtree}nav a.active,nav a:hover,.logout:hover{background:var(--blue);border-color:var(--aqua)}
+.user{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.9rem}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--aqua));color:#031126;font-weight:800}
+main{width:min(1100px,92%);margin:56px auto 80px}.hero{padding:clamp(28px,6vw,65px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(130deg,#10366fdd,#09172f);position:relative;overflow:hidden}
+.eyebrow{color:var(--aqua);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}h1,h2,h3{font-family:'Bricolage Grotesque';line-height:1.12}h1{font-size:clamp(2.6rem,8vw,5.6rem);max-width:760px;margin:12px 0}.hero p,.card p,.muted{color:var(--mute)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}.card{display:block;text-decoration:none;color:var(--foam);padding:26px;border-radius:20px;border:1px solid var(--line);background:var(--panel);transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--aqua);background:#103064}.symbol{font-size:2rem;color:var(--aqua)}.card h2{margin:10px 0 6px}
+footer{text-align:center;color:var(--mute);padding:20px;border-top:1px solid var(--line)}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}.actions{grid-template-columns:1fr}main{margin-top:30px}}
+</style></head><body>
+<header><a class="brand" href="principal.html">Hydro<span>tails</span></a>
+<nav><a class="active" href="principal.html">Inicio</a><a href="informacion.html">Información</a><button class="logout" data-logout type="button">Cerrar sesión</button></nav>
+<div class="user"><span class="avatar" data-user-initial>U</span><span>Hola, <strong data-user-name>usuario</strong></span></div></header>
+<main><section class="hero"><div class="eyebrow">Cuidado premium para tu vehículo</div><h1>Tu coche, en buenas manos.</h1>
+<p>Bienvenido/a a Hydrotails. Desde este menú puedes acceder a la página principal del proyecto o consultar toda la información de nuestros servicios.</p></section>
+<div class="actions">
+<a class="card" href="principal.html"><div class="symbol">⌂</div><h2>Página principal</h2><p>Vuelve al menú de inicio de Hydrotails y consulta los accesos principales.</p></a>
+<a class="card" href="informacion.html"><div class="symbol">ⓘ</div><h2>Información de Hydrotails</h2><p>Conoce el servicio, los tipos de limpieza, el público al que nos dirigimos y cómo contactar.</p></a>
+</div></main><footer>Hydrotails · Tu coche en las mejores manos</footer>
+
+<script>
+const HT_USERS_KEY = "hydrotails_local_users_v1";
+const HT_SESSION_KEY = "hydrotails_local_session_v1";
+function htGetUser(){
+  try {
+    const id = localStorage.getItem(HT_SESSION_KEY);
+    const users = JSON.parse(localStorage.getItem(HT_USERS_KEY) || "[]");
+    return users.find(u => u.id === id) || null;
+  } catch(e) { return null; }
+}
+function htRequireUser(){
+  const user = htGetUser();
+  if (!user) { window.location.replace("index.html"); return null; }
+  return user;
+}
+function htLogout(){
+  localStorage.removeItem(HT_SESSION_KEY);
+  window.location.href = "index.html";
+}
+function htFillUser(){
+  const user = htRequireUser();
+  if (!user) return;
+  document.querySelectorAll("[data-user-name]").forEach(el => el.textContent = user.name || "Usuario");
+  document.querySelectorAll("[data-user-email]").forEach(el => el.textContent = user.email || "");
+  document.querySelectorAll("[data-user-role]").forEach(el => el.textContent = user.role === "admin" ? "Administrador" : "Cliente");
+  document.querySelectorAll("[data-user-initial]").forEach(el => el.textContent = (user.name || "U").trim().charAt(0).toUpperCase());
+  document.querySelectorAll("[data-logout]").forEach(el => el.addEventListener("click", htLogout));
+}
+document.addEventListener("DOMContentLoaded", htFillUser);
+</script>
+
+</body></html>
