@@ -2,29 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hydrotails | Acceso de clientes</title>
+<title>Hydrotails | Acceso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#050b1a;--navy:#0a1630;--panel:#0d1f42;--line:#17356b;--blue:#1f7bff;--aqua:#3fd0ff;--foam:#dff1ff;--mute:#9db4d6;--danger:#ff6b81}
+:root{--deep:#050b1a;--navy:#0a1630;--panel:#0d1f42;--line:#17356b;--blue:#1f7bff;--aqua:#3fd0ff;--foam:#dff1ff;--mute:#9db4d6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(70% 55% at 50% 0%,#12346a 0%,var(--deep) 70%);color:var(--foam);font:16px/1.6 Figtree,system-ui,sans-serif;min-height:100vh}
 header{height:72px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#050b1add;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
-.brand{font:800 1.5rem 'Bricolage Grotesque';text-decoration:none;color:white}.brand span{color:var(--aqua)}
-header small{color:var(--mute)}main{width:min(1100px,92%);margin:48px auto 80px}
-.hero{text-align:center;margin:0 auto 34px;max-width:680px}.eyebrow{color:var(--aqua);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
-h1,h2,h3{font-family:'Bricolage Grotesque';line-height:1.12}h1{font-size:clamp(2.4rem,7vw,4.7rem);margin:.35rem 0}.hero p{color:var(--mute);margin:0}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-.visual,.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#102b57dd,#09172f);padding:clamp(22px,4vw,38px);box-shadow:0 24px 70px #0005}
-.visual{display:flex;flex-direction:column;justify-content:space-between;min-height:440px;overflow:hidden;position:relative}
-.visual:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #3fd0ff35;border-radius:50%;right:-120px;bottom:-130px;box-shadow:0 0 0 30px #3fd0ff0a,0 0 0 65px #3fd0ff08}
+.brand{font:800 1.5rem 'Bricolage Grotesque';text-decoration:none;color:white}.brand span{color:var(--aqua)}header small{color:var(--mute)}
+main{width:min(1100px,92%);margin:42px auto 80px}.hero{text-align:center;margin:0 auto 30px;max-width:680px}.eyebrow{color:var(--aqua);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{font-family:'Bricolage Grotesque';line-height:1.12}h1{font-size:clamp(2.4rem,7vw,4.7rem);margin:.35rem 0}.hero p,.sub{color:var(--mute)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.visual,.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#102b57dd,#09172f);padding:clamp(22px,4vw,38px);box-shadow:0 24px 70px #0005}
+.visual{display:flex;flex-direction:column;justify-content:space-between;min-height:420px;overflow:hidden;position:relative}.visual:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #3fd0ff35;border-radius:50%;right:-120px;bottom:-130px;box-shadow:0 0 0 30px #3fd0ff0a,0 0 0 65px #3fd0ff08}
 .drop{font-size:4rem;color:var(--aqua);line-height:1}.visual h2{font-size:2rem;max-width:12ch}.visual p{color:var(--mute);max-width:38ch}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:.85rem;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#0d1f42}
-.panel h2{margin:0 0 8px;font-size:1.8rem}.sub{color:var(--mute);margin:0 0 22px}
-.tabs{display:flex;gap:8px;margin-bottom:22px}.tab{border:1px solid var(--line);background:#07152d;color:var(--mute);padding:9px 14px;border-radius:10px;cursor:pointer;font:600 .95rem Figtree}.tab.active{background:var(--blue);border-color:var(--aqua);color:white}
+.panel h2{margin:0 0 8px;font-size:1.8rem}.tabs{display:flex;gap:8px;margin-bottom:22px}.tab{border:1px solid var(--line);background:#07152d;color:var(--mute);padding:9px 14px;border-radius:10px;cursor:pointer;font:600 .95rem Figtree}.tab.active{background:var(--blue);border-color:var(--aqua);color:white}
 label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#061329;color:white;font:inherit}input:focus{outline:2px solid var(--aqua);border-color:transparent}
-button,.button{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 16px;font:700 1rem Figtree;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}button:hover,.button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}.wide{width:100%;margin-top:20px}.secondary{background:#102b57;border:1px solid var(--line)}.danger{background:#8c263d}.muted{color:var(--mute)}.message{padding:10px 12px;border-radius:10px;margin:14px 0;background:#12365b;color:var(--foam);display:none}.message.error{background:#542035}.hidden{display:none!important}
-.account{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}.account h2{margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--aqua);background:#07152d}tr:last-child td{border-bottom:0}.role{font-size:.78rem;color:var(--aqua);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
-footer{text-align:center;color:var(--mute);padding:20px;border-top:1px solid var(--line);font-size:.85rem}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.visual{min-height:270px}.account{grid-template-columns:1fr}main{margin-top:30px}}
+button{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 15px;font:700 1rem Figtree;cursor:pointer}button:hover{filter:brightness(1.12)}.wide{width:100%;margin-top:20px}.secondary{background:#102b57;border:1px solid var(--line)}.danger{background:#8c263d}.hidden{display:none!important}.message{padding:10px 12px;border-radius:10px;margin:14px 0;background:#12365b;display:none}.message.error{background:#542035}
+.account{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}.role{font-size:.78rem;color:var(--aqua);border:1px solid var(--line);padding:3px 8px;border-radius:99px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--aqua);background:#07152d}tr:last-child td{border-bottom:0}.note{font-size:.85rem;color:var(--mute);border:1px dashed var(--line);padding:12px;border-radius:12px;margin-top:18px}footer{text-align:center;color:var(--mute);padding:20px;border-top:1px solid var(--line);font-size:.85rem}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.visual{min-height:260px}main{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -35,66 +30,40 @@ footer{text-align:center;color:var(--mute);padding:20px;border-top:1px solid var
   <aside class="visual"><div><div class="drop">✦</div><h2>Un acabado que se nota.</h2><p>Entra en tu cuenta y mantén toda tu experiencia Hydrotails organizada en un solo lugar.</p></div><div class="chips"><span>Lavado exterior</span><span>Interior</span><span>Tapicerías</span><span>Detallado premium</span></div></aside>
   <section class="panel">
    <div class="tabs"><button class="tab active" id="loginTab" type="button">Iniciar sesión</button><button class="tab" id="registerTab" type="button">Crear cuenta</button></div>
-   <form id="loginForm"><h2>Bienvenido de nuevo</h2><p class="sub">Introduce tus credenciales para continuar.</p>
-    <label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="email" required>
-    <label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" required>
-    <button class="wide" type="submit">Entrar en Hydrotails</button>
-   </form>
-   <form id="registerForm" class="hidden"><h2>Crea tu cuenta</h2><p class="sub">Regístrate para gestionar tus solicitudes.</p>
-    <label for="regName">Nombre y apellidos</label><input id="regName" autocomplete="name" required maxlength="80">
-    <label for="regEmail">Correo electrónico</label><input id="regEmail" type="email" autocomplete="email" required>
-    <label for="regPhone">Teléfono (opcional)</label><input id="regPhone" type="tel" autocomplete="tel" maxlength="25">
-    <label for="regPassword">Contraseña (mínimo 8 caracteres)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required>
-    <button class="wide" type="submit">Crear cuenta</button>
-   </form><div id="authMessage" class="message" role="status" aria-live="polite"></div>
+   <form id="loginForm"><h2>Bienvenido de nuevo</h2><p class="sub">Introduce tus credenciales para continuar.</p><label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="wide" type="submit">Entrar en Hydrotails</button></form>
+   <form id="registerForm" class="hidden"><h2>Crea tu cuenta</h2><p class="sub">Regístrate para gestionar tus solicitudes.</p><label for="regName">Nombre y apellidos</label><input id="regName" autocomplete="name" required maxlength="80"><label for="regEmail">Correo electrónico</label><input id="regEmail" type="email" autocomplete="email" required><label for="regPhone">Teléfono (opcional)</label><input id="regPhone" type="tel" autocomplete="tel" maxlength="25"><label for="regPassword">Contraseña (mínimo 8 caracteres)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8" required><button class="wide" type="submit">Crear cuenta</button></form>
+   <div id="authMessage" class="message" role="status" aria-live="polite"></div>
+   <div class="note"><strong>Modo local:</strong> las cuentas se guardan en este navegador. No necesitas Firebase ni crear un proyecto externo.</div>
   </section>
  </div>
- <section id="userView" class="panel hidden">
-  <div class="account"><div><div class="eyebrow">Tu espacio Hydrotails</div><h2>¡Hola, <span id="welcomeName">usuario</span>!</h2><p class="sub">Desde aquí puedes consultar y actualizar tus datos.</p></div><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div>
-  <form id="profileForm"><h3>Mis datos</h3><label for="profileName">Nombre y apellidos</label><input id="profileName" required maxlength="80"><label for="profileEmail">Correo electrónico</label><input id="profileEmail" type="email" disabled><label for="profilePhone">Teléfono</label><input id="profilePhone" type="tel" maxlength="25"><button type="submit">Guardar cambios</button></form>
-  <div id="profileMessage" class="message" role="status" aria-live="polite"></div>
+ <section id="userView" class="panel hidden"><div class="account"><div><div class="eyebrow">Tu espacio Hydrotails</div><h2>¡Hola, <span id="welcomeName">usuario</span>!</h2><p class="sub">Desde aquí puedes actualizar tus datos.</p></div><button id="logoutBtn" class="secondary" type="button">Cerrar sesión</button></div>
+  <form id="profileForm"><h3>Mis datos</h3><label for="profileName">Nombre y apellidos</label><input id="profileName" required maxlength="80"><label for="profileEmail">Correo electrónico</label><input id="profileEmail" type="email" disabled><label for="profilePhone">Teléfono</label><input id="profilePhone" type="tel" maxlength="25"><button type="submit">Guardar cambios</button></form><div id="profileMessage" class="message" role="status"></div>
  </section>
- <section id="adminView" class="panel hidden" style="margin-top:22px">
-  <div class="account"><div><div class="eyebrow">Zona restringida</div><h2>Administración de usuarios</h2><p class="sub">Listado de cuentas registradas en Hydrotails.</p></div><span class="role">ADMINISTRADOR</span></div>
-  <div class="toolbar"><button id="refreshUsers" class="secondary" type="button">Actualizar listado</button></div>
-  <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Acción</th></tr></thead><tbody id="usersTable"><tr><td colspan="5">Cargando usuarios…</td></tr></tbody></table></div>
-  <div id="adminMessage" class="message" role="status" aria-live="polite"></div>
+ <section id="adminView" class="panel hidden" style="margin-top:22px"><div class="account"><div><div class="eyebrow">Zona de administración</div><h2>Gestión de usuarios</h2><p class="sub">Cuentas guardadas en este navegador.</p></div><span class="role">ADMINISTRADOR</span></div><div class="toolbar"><button id="refreshUsers" class="secondary" type="button">Actualizar listado</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Acción</th></tr></thead><tbody id="usersTable"></tbody></table></div><div id="adminMessage" class="message" role="status"></div>
  </section>
-</main>
-<footer>Hydrotails · Tu coche en las mejores manos</footer>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
-
-// Sustituye estos valores por la configuración de tu proyecto Firebase.
-const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID"
-};
-const configured = !Object.values(firebaseConfig).some(v => v.startsWith("TU_"));
-const authView=document.getElementById("authView"), userView=document.getElementById("userView"), adminView=document.getElementById("adminView");
-const authMessage=document.getElementById("authMessage");
-function message(el,text,error=false){el.textContent=text;el.classList.toggle("error",error);el.style.display="block"}
-function clearMessage(el){el.textContent="";el.style.display="none"}
-function showTab(which){const login=which==="login";document.getElementById("loginForm").classList.toggle("hidden",!login);document.getElementById("registerForm").classList.toggle("hidden",login);document.getElementById("loginTab").classList.toggle("active",login);document.getElementById("registerTab").classList.toggle("active",!login);clearMessage(authMessage)}
-document.getElementById("loginTab").onclick=()=>showTab("login");document.getElementById("registerTab").onclick=()=>showTab("register");
-if(!configured){message(authMessage,"La interfaz está preparada, pero falta conectar Firebase. Sigue los pasos de CONFIGURACION.md y añade tu configuración en este archivo.",true);document.querySelectorAll("#loginForm button,#registerForm button").forEach(b=>b.disabled=true)}
-else {
- const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), functions=getFunctions(app);
- document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(authMessage);try{await signInWithEmailAndPassword(auth,loginEmail.value,loginPassword.value)}catch(err){message(authMessage,friendly(err),true)}});
- document.getElementById("registerForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(authMessage);try{const cred=await createUserWithEmailAndPassword(auth,regEmail.value.trim(),regPassword.value);await setDoc(doc(db,"users",cred.user.uid),{name:regName.value.trim(),email:cred.user.email,phone:regPhone.value.trim(),role:"user",createdAt:serverTimestamp()})}catch(err){message(authMessage,friendly(err),true)}});
- onAuthStateChanged(auth,async user=>{if(!user){authView.classList.remove("hidden");userView.classList.add("hidden");adminView.classList.add("hidden");return}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists())throw new Error("No existe el perfil de usuario.");const data=snap.data();authView.classList.add("hidden");userView.classList.remove("hidden");welcomeName.textContent=data.name||"usuario";profileName.value=data.name||"";profileEmail.value=user.email||"";profilePhone.value=data.phone||"";adminView.classList.toggle("hidden",data.role!=="admin");if(data.role==="admin")await loadUsers()}catch(err){message(authMessage,friendly(err),true);await signOut(auth)}});
- document.getElementById("profileForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage(profileMessage);try{await updateDoc(doc(db,"users",auth.currentUser.uid),{name:profileName.value.trim(),phone:profilePhone.value.trim(),updatedAt:serverTimestamp()});welcomeName.textContent=profileName.value.trim();message(profileMessage,"Tus datos se han actualizado correctamente.")}catch(err){message(profileMessage,friendly(err),true)}});
- document.getElementById("logoutBtn").onclick=()=>signOut(auth);
- async function loadUsers(){const body=document.getElementById("usersTable");body.innerHTML="<tr><td colspan='5'>Cargando usuarios…</td></tr>";clearMessage(adminMessage);try{const result=await httpsCallable(functions,"adminListUsers")();body.innerHTML="";for(const u of result.data.users){const tr=document.createElement("tr");for(const value of [u.name||"—",u.email||"—",u.phone||"—",u.role||"user"]){const td=document.createElement("td");td.textContent=value;tr.appendChild(td)}const action=document.createElement("td");if(u.uid===auth.currentUser.uid){action.textContent="Tu cuenta"}else{const btn=document.createElement("button");btn.type="button";btn.className="danger";btn.textContent="Eliminar";btn.onclick=async()=>{if(!confirm("¿Seguro que quieres eliminar esta cuenta?"))return;btn.disabled=true;try{await httpsCallable(functions,"adminDeleteUser")({uid:u.uid});await loadUsers()}catch(err){btn.disabled=false;message(adminMessage,friendly(err),true)}};action.appendChild(btn)}tr.appendChild(action);body.appendChild(tr)}if(!result.data.users.length)body.innerHTML="<tr><td colspan='5'>Todavía no hay usuarios.</td></tr>"}catch(err){body.innerHTML="<tr><td colspan='5'>No se pudo cargar el listado.</td></tr>";message(adminMessage,friendly(err)+" Comprueba que las Cloud Functions están desplegadas y que tu cuenta tiene rol admin.",true)}}
- document.getElementById("refreshUsers").onclick=loadUsers;
-}
-function friendly(err){const code=err?.code||"";if(code.includes("auth/invalid-credential"))return"Correo o contraseña incorrectos.";if(code.includes("auth/email-already-in-use"))return"Ya existe una cuenta con ese correo.";if(code.includes("auth/weak-password"))return"La contraseña debe tener al menos 8 caracteres.";if(code.includes("auth/invalid-email"))return"El correo electrónico no es válido.";return err?.message||"Ha ocurrido un error. Inténtalo de nuevo."}
+</main><footer>Hydrotails · Tu coche en las mejores manos</footer>
+<script>
+const DB_KEY="hydrotails_local_users_v1", SESSION_KEY="hydrotails_local_session_v1";
+const $=id=>document.getElementById(id);
+const readUsers=()=>{try{return JSON.parse(localStorage.getItem(DB_KEY)||"[]")}catch{return []}};
+const saveUsers=users=>localStorage.setItem(DB_KEY,JSON.stringify(users));
+const say=(el,text,error=false)=>{el.textContent=text;el.classList.toggle("error",error);el.style.display="block"};
+const clear=el=>{el.textContent="";el.style.display="none"};
+function showTab(tab){const login=tab==="login";$("loginForm").classList.toggle("hidden",!login);$("registerForm").classList.toggle("hidden",login);$("loginTab").classList.toggle("active",login);$("registerTab").classList.toggle("active",!login);clear($("authMessage"))}
+$("loginTab").onclick=()=>showTab("login");$("registerTab").onclick=()=>showTab("register");
+function bytesToHex(bytes){return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function hashPassword(password,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:120000,hash:"SHA-256"},key,256);return bytesToHex(bits)}
+function makeSalt(){const bytes=crypto.getRandomValues(new Uint8Array(16));return bytesToHex(bytes)}
+function currentUser(){const id=localStorage.getItem(SESSION_KEY);return readUsers().find(u=>u.id===id)||null}
+function showApp(){const user=currentUser();$("authView").classList.toggle("hidden",!!user);$("userView").classList.toggle("hidden",!user);$("adminView").classList.toggle("hidden",!user||user.role!=="admin");if(!user)return;$("welcomeName").textContent=user.name;$("profileName").value=user.name;$("profileEmail").value=user.email;$("profilePhone").value=user.phone||"";if(user.role==="admin")renderUsers()}
+function renderUsers(){const body=$("usersTable");body.replaceChildren();const users=readUsers();if(!users.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No hay usuarios registrados.";tr.append(td);body.append(tr);return}users.forEach(u=>{const tr=document.createElement("tr");[u.name,u.email,u.phone||"—",u.role].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});const td=document.createElement("td");if(u.id===currentUser()?.id){td.textContent="Tu cuenta"}else{const b=document.createElement("button");b.className="danger";b.textContent="Eliminar";b.onclick=()=>{if(!confirm("¿Eliminar la cuenta de "+u.name+"?"))return;saveUsers(readUsers().filter(x=>x.id!==u.id));renderUsers();say($("adminMessage"),"Usuario eliminado de este navegador.")};td.append(b)}tr.append(td);body.append(tr)})}
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();clear($("authMessage"));const name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value;if(password.length<8){say($("authMessage"),"La contraseña debe tener al menos 8 caracteres.",true);return}const users=readUsers();if(users.some(u=>u.email===email)){say($("authMessage"),"Ya existe una cuenta con ese correo.",true);return}try{const salt=makeSalt(),passwordHash=await hashPassword(password,salt);const user={id:crypto.randomUUID(),name,email,phone:$("regPhone").value.trim(),salt,passwordHash,role:"user",createdAt:new Date().toISOString()};users.push(user);saveUsers(users);localStorage.setItem(SESSION_KEY,user.id);$("registerForm").reset();showApp()}catch(err){say($("authMessage"),"No se pudo crear la cuenta en este navegador. Usa una versión reciente del navegador.",true)}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();clear($("authMessage"));const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;const user=readUsers().find(u=>u.email===email);if(!user){say($("authMessage"),"No existe una cuenta con ese correo.",true);return}try{if(await hashPassword(password,user.salt)!==user.passwordHash){say($("authMessage"),"La contraseña no es correcta.",true);return}localStorage.setItem(SESSION_KEY,user.id);$("loginForm").reset();showApp()}catch{say($("authMessage"),"No se pudo comprobar la contraseña.",true)}});
+$("profileForm").addEventListener("submit",e=>{e.preventDefault();const user=currentUser();if(!user)return;const users=readUsers(),i=users.findIndex(u=>u.id===user.id);users[i].name=$("profileName").value.trim();users[i].phone=$("profilePhone").value.trim();saveUsers(users);$("welcomeName").textContent=users[i].name;say($("profileMessage"),"Tus datos se han guardado correctamente.")});
+$("logoutBtn").onclick=()=>{localStorage.removeItem(SESSION_KEY);showApp()};
+$("refreshUsers").onclick=renderUsers;
+// Cuenta de demostración inicial. El rol también puede modificarse desde las herramientas del navegador.
+(async()=>{let users=readUsers();if(!users.some(u=>u.email==="admin@hydrotails.local")){const salt=makeSalt();users.push({id:crypto.randomUUID(),name:"Administrador Hydrotails",email:"admin@hydrotails.local",phone:"",salt,passwordHash:await hashPassword("Hydrotails2026!",salt),role:"admin",createdAt:new Date().toISOString()});saveUsers(users)}showApp()})();
 </script>
 </body></html>
